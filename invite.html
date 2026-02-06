@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Very Intelligent Request</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fce4ec; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+            max-width: 500px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        h1 { color: #d63384; margin-bottom: 10px; }
+        p { color: #555; font-size: 1.1rem; line-height: 1.5; }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 150px; /* Space for the growing button */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+        }
+
+        .hidden { display: none; }
+
+        .benefits-list {
+            text-align: left;
+            display: inline-block;
+            margin-top: 20px;
+            background: #fff9fa;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .benefit-item {
+            margin: 12px 0;
+            font-size: 1rem;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+
+        .heart { color: #ff4d6d; margin-right: 10px; font-size: 1.2rem; }
+        
+        .sarcasm { font-style: italic; color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div id="questionPage" class="container">
+        <h1 id="mainHeading">Big Brain Moment Incoming... 🧠</h1>
+        <p id="subHeading">Will you help me go shopping for Chaitra's birthday gift?</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="showSuccess()">YES</button>
+            <button id="noBtn" onclick="wrongAnswer()">No</button>
+        </div>
+    </div>
+
+    <div id="successPage" class="container hidden">
+        <h1>Excellent Choice! 🏆</h1>
+        <p>I knew you’d say yes. Because, you know... I’m incredibly smart. Haha. 😉</p>
+        
+        <div class="benefits-list">
+            <div class="benefit-item"><span class="heart">✔</span> You can roam anywhere your heart desires.</div>
+            <div class="benefit-item"><span class="heart">✔</span> You can eat whatever you like (I'm paying, obviously).</div>
+            <div class="benefit-item"><span class="heart">✔</span> <b>Brain Health:</b> This expedition will help our shared single braincell grow.</div>
+            <div class="benefit-item"><span class="heart">✔</span> You get to hang out with a genius. <span class="sarcasm">(That's me, in case you forgot)</span></div>
+            <div class="benefit-item"><span class="heart">✔</span> 100% protection from buying a bad gift.</div>
+        </div>
+
+        <p style="margin-top: 25px; font-weight: bold; color: #d63384;">Prepare the braincell. We go soon! 🚀</p>
+    </div>
+
+    <script>
+        let yesSize = 1;
+        let messages = [
+            "Are you sure? Try again.",
+            "Error: Logic not found. Click 'Yes'.",
+            "I'm too smart to let you click that.",
+            "Still clicking 'No'? Wow.",
+            "Your finger must have slipped."
+        ];
+        let msgIndex = 0;
+
+        function wrongAnswer() {
+            // Make "Yes" button grow
+            yesSize += 0.4;
+            document.getElementById('yesBtn').style.transform = `scale(${yesSize})`;
+            
+            // Change the text to be sarcastic
+            document.getElementById('mainHeading').innerText = "Wrong Answer! 🚫";
+            document.getElementById('subHeading').innerText = messages[msgIndex];
+            
+            // Cycle through messages
+            msgIndex = (msgIndex + 1) % messages.length;
+
+            // Move the "No" button randomly to make it harder to click
+            const noBtn = document.getElementById('noBtn');
+            if (yesSize > 2) {
+                noBtn.style.opacity = "0.5";
+            }
+            if (yesSize > 4) {
+                noBtn.style.display = "none";
+            }
+        }
+
+        function showSuccess() {
+            document.getElementById('questionPage').classList.add('hidden');
+            document.getElementById('successPage').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
